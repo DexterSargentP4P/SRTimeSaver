@@ -1,0 +1,6 @@
+PyQt6
+python-vlc
+azure-cognitiveservices-speech
+moviepy
+python-dotenv
+pysrt
