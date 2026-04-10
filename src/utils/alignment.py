@@ -1,19 +1,25 @@
-def align_transcripts(otter_data, azure_data):
-    aligned_results = []
+def align_to_otter_blocks(otter_blocks, azure_data):
+    """
+    Checks each Otter block against Azure confidence scores.
+    """
+    final_blocks = []
     
-    for o_word in otter_data:
-        # Find the Azure word that starts closest to this Otter word
-        # (Allowing for a 500ms jitter/drift)
-        closest_azure = min(
-            azure_data, 
-            key=lambda x: abs(x['offset'] - o_word['start_ms']),
-            default={"confidence": 1.0} # Default to safe if not found
-        )
+    for block in otter_blocks:
+        # Check if any Azure word within this block's timeframe has low confidence
+        # We look for Azure words that start between the block's start and end times
+        relevant_azure_words = [
+            a for a in azure_data 
+            if block['start_ms'] <= a['offset'] <= block['end_ms']
+        ]
         
-        aligned_results.append({
-            "word": o_word['word'],
-            "start_ms": o_word['start_ms'],
-            "confidence": closest_azure['confidence']
+        # If any word in this timeframe is < 0.45, mark the whole block as an issue
+        has_issue = any(a['confidence'] < 0.45 for a in relevant_azure_words)
+        
+        final_blocks.append({
+            "start_ms": block['start_ms'],
+            "end_ms": block['end_ms'],
+            "text": block['text'],
+            "has_issue": has_issue
         })
         
-    return aligned_results
+    return final_blocks

@@ -1,0 +1,824 @@
+1
+00:00:04,019 --> 00:00:08,339
+So what I wanted to get into now was specific
+
+2
+00:00:08,339 --> 00:00:10,679
+provisions and decisions related to those
+
+3
+00:00:10,679 --> 00:00:12,719
+provisions. I think these bring up a lot of
+
+4
+00:00:12,719 --> 00:00:15,059
+questions when you're drafting your bylaw, like I
+
+5
+00:00:15,059 --> 00:00:17,099
+mentioned before, some of them are very template
+
+6
+00:00:17,099 --> 00:00:20,159
+provisions. You'll find provisions that align with
+
+7
+00:00:20,279 --> 00:00:22,999
+your jurisdiction of incorporation, but some of
+
+8
+00:00:22,999 --> 00:00:25,999
+them require a bit of thinking. One of them is
+
+9
+00:00:26,539 --> 00:00:28,999
+execution of documents. We talked about this
+
+10
+00:00:28,999 --> 00:00:31,519
+provision in terms of who can sign documents on
+
+11
+00:00:31,519 --> 00:00:34,279
+behalf of the corporation. This is not related to
+
+12
+00:00:34,279 --> 00:00:36,259
+your banking arrangements, so keep that in mind,
+
+13
+00:00:36,259 --> 00:00:39,799
+this is related to like funding agreements or
+
+14
+00:00:40,279 --> 00:00:44,079
+contracts with personal support workers and who's
+
+15
+00:00:44,079 --> 00:00:46,599
+able to sign those agreements on behalf of the
+
+16
+00:00:46,599 --> 00:00:49,419
+micro board by default. What I've highlighted here
+
+17
+00:00:49,419 --> 00:00:52,179
+is it's typically any two directors or officers
+
+18
+00:00:52,239 --> 00:00:54,759
+can sign those documents. But if you see the
+
+19
+00:00:54,759 --> 00:00:57,519
+writing that's underlined, the board could also
+
+20
+00:00:57,519 --> 00:00:59,559
+direct the manner in which those documents are
+
+21
+00:00:59,559 --> 00:01:02,579
+signed. Sometimes for a micro board is too onerous
+
+22
+00:01:02,639 --> 00:01:05,219
+to have two people sign off on these documents.
+
+23
+00:01:05,219 --> 00:01:07,739
+You could customize it to your preference. For
+
+24
+00:01:07,739 --> 00:01:10,079
+example, you may want to have just one one,
+
+25
+00:01:10,079 --> 00:01:12,419
+Director, Officer sign off on this. You may want
+
+26
+00:01:12,419 --> 00:01:14,819
+to have just the chair sign off on any documents,
+
+27
+00:01:15,059 --> 00:01:17,819
+whatever you decide to do, make sure you customize
+
+28
+00:01:17,819 --> 00:01:20,719
+it in your bylaw, keeping in mind that the board
+
+29
+00:01:20,719 --> 00:01:23,899
+can buy resolution determine how specific
+
+30
+00:01:23,899 --> 00:01:26,419
+agreements are signed. So for example, if your
+
+31
+00:01:26,419 --> 00:01:29,119
+default is that any two directors or officers
+
+32
+00:01:29,119 --> 00:01:30,799
+could sign any agreements on behalf of the
+
+33
+00:01:30,799 --> 00:01:34,459
+corporation, that's fine. But if a very specific
+
+34
+00:01:34,459 --> 00:01:36,739
+agreement comes up, like an agreement for purchase
+
+35
+00:01:36,739 --> 00:01:39,979
+and sale, the Board may authorize who can actually
+
+36
+00:01:39,979 --> 00:01:46,779
+sign that specific agreement by resolution in
+
+37
+00:01:46,779 --> 00:01:49,299
+terms of your financial year end. This is another
+
+38
+00:01:49,299 --> 00:01:51,819
+thing to think about. So this is the very basic
+
+39
+00:01:51,819 --> 00:01:53,859
+provision in the bylaw you're just stating the
+
+40
+00:01:53,859 --> 00:01:56,139
+financial year end of the corporation is this
+
+41
+00:01:56,139 --> 00:01:59,499
+date. It's typically March 31 to align with
+
+42
+00:01:59,499 --> 00:02:02,579
+funding agreements, or December 31 but you could
+
+43
+00:02:02,579 --> 00:02:05,639
+choose any date in between. I've often had micro
+
+44
+00:02:05,639 --> 00:02:09,239
+boards choose August 31 for example. Just keep in
+
+45
+00:02:09,239 --> 00:02:12,119
+mind the implications of whatever date you choose.
+
+46
+00:02:12,359 --> 00:02:14,999
+It's very hard to change this date. Once you start
+
+47
+00:02:15,059 --> 00:02:17,939
+filing your tax returns, you actually have to get
+
+48
+00:02:18,899 --> 00:02:21,739
+approval from the CRA to change it, and they need
+
+49
+00:02:21,739 --> 00:02:24,259
+a reason for it. So really think about your
+
+50
+00:02:24,259 --> 00:02:26,359
+financial year end before you stick it into your
+
+51
+00:02:26,359 --> 00:02:29,119
+bylaw. Some of the implications I put here on the
+
+52
+00:02:29,119 --> 00:02:31,879
+screen. If you're federally incorporated under the
+
+53
+00:02:31,879 --> 00:02:35,059
+Canada not for profit corporations act or cnca,
+
+54
+00:02:35,359 --> 00:02:39,019
+you have to hold your AGM six months after your
+
+55
+00:02:39,019 --> 00:02:42,579
+financial year end. If you're under onca,
+
+56
+00:02:42,579 --> 00:02:45,219
+provincially Incorporated, that doesn't hold under
+
+57
+00:02:45,219 --> 00:02:47,619
+onca, your annual meeting just takes place every
+
+58
+00:02:47,619 --> 00:02:52,299
+15 months. Your tax filings with CRA so for
+
+59
+00:02:52,299 --> 00:02:55,239
+example, your t2 Corporation income tax return
+
+60
+00:02:55,419 --> 00:02:58,179
+will also be due six months after the year end. So
+
+61
+00:02:58,179 --> 00:03:00,359
+that's something to keep in mind as well. If
+
+62
+00:03:00,359 --> 00:03:03,179
+you've got a march 31 year end, then your tax
+
+63
+00:03:03,179 --> 00:03:05,099
+filings will be due at the end of September of
+
+64
+00:03:05,099 --> 00:03:08,579
+that year. And again, I've got the point here.
+
+65
+00:03:08,579 --> 00:03:10,739
+It's very difficult to change your financial year
+
+66
+00:03:10,739 --> 00:03:12,779
+end once you start making your tax filing. So
+
+67
+00:03:12,779 --> 00:03:14,759
+really think that one through before you put it
+
+68
+00:03:14,759 --> 00:03:18,299
+into the bylaw. Any questions on execution of
+
+69
+00:03:18,299 --> 00:03:22,339
+documents or financial year end? Pretty
+
+70
+00:03:22,339 --> 00:03:25,759
+straightforward. All right. Next up we've got
+
+71
+00:03:25,759 --> 00:03:27,859
+membership conditions. I know this one brings up a
+
+72
+00:03:27,859 --> 00:03:30,379
+lot of questions. It's probably the most
+
+73
+00:03:30,379 --> 00:03:34,639
+complicated piece of your bylaw. The the template
+
+74
+00:03:34,639 --> 00:03:37,939
+language I've included here is from the Federal
+
+75
+00:03:37,939 --> 00:03:40,479
+bylaw builder. And again, take a look at both
+
+76
+00:03:40,779 --> 00:03:42,579
+sources that we've included, the provincial
+
+77
+00:03:42,579 --> 00:03:45,459
+sources and the federal sources, I find that
+
+78
+00:03:45,459 --> 00:03:48,159
+they're both good, but in terms of membership
+
+79
+00:03:48,159 --> 00:03:52,299
+conditions, I really like the way the federal by
+
+80
+00:03:52,299 --> 00:03:55,539
+law builder is worded. It actually comes in one
+
+81
+00:03:55,719 --> 00:03:57,939
+large chunk of the paragraph, but I split it up
+
+82
+00:03:57,939 --> 00:04:00,539
+here, and we'll go through the items required in
+
+83
+00:04:00,539 --> 00:04:03,959
+this section. So if you look at this one, the
+
+84
+00:04:03,959 --> 00:04:05,939
+first sentence says there'll be one class of
+
+85
+00:04:05,939 --> 00:04:07,919
+members of the corporation, which is our basic
+
+86
+00:04:07,919 --> 00:04:10,499
+setup. If you want to get more complicated, you
+
+87
+00:04:10,499 --> 00:04:12,899
+could have multiple classes, like two classes of
+
+88
+00:04:12,899 --> 00:04:15,479
+voting members, one class of voting members and
+
+89
+00:04:15,479 --> 00:04:17,939
+one class of non voting members. But typically,
+
+90
+00:04:17,939 --> 00:04:20,119
+for a micro board, you just got that one class of
+
+91
+00:04:20,119 --> 00:04:23,119
+membership that votes, attends the AGM and votes
+
+92
+00:04:23,119 --> 00:04:26,419
+in the board. We've included some conditions of
+
+93
+00:04:26,419 --> 00:04:28,759
+membership in the second paragraph. So here we
+
+94
+00:04:28,819 --> 00:04:29,419
+said
+
+95
+00:04:30,920 --> 00:04:33,680
+membership is available to individuals interested
+
+96
+00:04:33,680 --> 00:04:36,500
+in furthering the corporation's purposes and who
+
+97
+00:04:36,500 --> 00:04:39,140
+have applied for and been accepted into membership
+
+98
+00:04:39,200 --> 00:04:41,740
+in the corporation by resolution of the board, or
+
+99
+00:04:41,740 --> 00:04:43,720
+in other such manner as determined by the board.
+
+100
+00:04:43,720 --> 00:04:45,880
+So our conditions of membership are pretty broad,
+
+101
+00:04:45,880 --> 00:04:47,620
+as anyone who's interested in furthering the
+
+102
+00:04:47,800 --> 00:04:50,860
+purposes of the corporation, which for you, is
+
+103
+00:04:50,860 --> 00:04:54,160
+fine, and the manner in which they're accepted for
+
+104
+00:04:54,160 --> 00:04:56,620
+membership so accepted by resolution of the board,
+
+105
+00:04:56,620 --> 00:04:59,260
+which again, typical for a micro board, or in any
+
+106
+00:04:59,260 --> 00:05:01,680
+other manner, as. Determined by the board. Other
+
+107
+00:05:01,680 --> 00:05:04,440
+manners could be for larger corporations. Other
+
+108
+00:05:04,440 --> 00:05:06,240
+manners could be like an application form, for
+
+109
+00:05:06,240 --> 00:05:08,400
+example, a membership application form that is
+
+110
+00:05:08,400 --> 00:05:10,140
+then approved by the Board, or something of that
+
+111
+00:05:10,140 --> 00:05:13,020
+sort, for your purposes. Because number of people
+
+112
+00:05:13,020 --> 00:05:16,920
+are so small a resolution is fine, so I like that
+
+113
+00:05:16,920 --> 00:05:20,660
+language for a micro board. It's pretty simple,
+
+114
+00:05:20,660 --> 00:05:23,060
+and it's pretty self explanatory. And then
+
+115
+00:05:23,060 --> 00:05:25,940
+finally, in the very last paragraph, we've got the
+
+116
+00:05:25,940 --> 00:05:28,100
+rights of membership. So each member is entitled
+
+117
+00:05:28,100 --> 00:05:31,160
+to receive notice of attend and vote at all
+
+118
+00:05:31,160 --> 00:05:33,680
+meetings of the members of the corporation. That's
+
+119
+00:05:33,680 --> 00:05:36,020
+your straightforward voting membership. Each
+
+120
+00:05:36,020 --> 00:05:38,420
+member is a voting member. Each member is able to
+
+121
+00:05:38,960 --> 00:05:42,220
+attend an AGM or special meeting of members and
+
+122
+00:05:42,220 --> 00:05:43,120
+vote at that meeting.
+
+123
+00:05:44,860 --> 00:05:45,940
+Any questions here?
+
+124
+00:05:48,220 --> 00:05:52,180
+Okay, I also want to show you an example of
+
+125
+00:05:52,600 --> 00:05:55,600
+provisions I didn't like so much. This is actually
+
+126
+00:05:55,600 --> 00:05:58,480
+from the Anca, the provincial standard by law. The
+
+127
+00:05:58,480 --> 00:06:00,660
+reason I don't like this one so much, and I like
+
+128
+00:06:00,660 --> 00:06:02,760
+the CMCA one, is that inclusive language
+
+129
+00:06:02,760 --> 00:06:05,820
+highlighted here membership shall consider the
+
+130
+00:06:05,820 --> 00:06:08,820
+incorporators named in the articles and such other
+
+131
+00:06:08,820 --> 00:06:11,100
+persons interested in furthering the corporation's
+
+132
+00:06:11,100 --> 00:06:13,440
+purposes and who have been accepted into
+
+133
+00:06:13,440 --> 00:06:15,540
+membership in the corporation by resolution of the
+
+134
+00:06:15,540 --> 00:06:20,360
+board. The the items that are underlined but not
+
+135
+00:06:20,360 --> 00:06:22,700
+highlighted are fine, but the items that's
+
+136
+00:06:22,700 --> 00:06:24,440
+highlighted is the one I have issue with, because
+
+137
+00:06:24,440 --> 00:06:26,720
+I'll be incorporating your micro board, and I
+
+138
+00:06:26,720 --> 00:06:29,300
+don't want to be a member, so just keep that in
+
+139
+00:06:29,300 --> 00:06:31,520
+mind when you're drafting your membership
+
+140
+00:06:31,520 --> 00:06:34,880
+conditions I do again, like the one from CMC, more
+
+141
+00:06:34,880 --> 00:06:37,520
+so, and you're perfectly capable of taking this
+
+142
+00:06:37,520 --> 00:06:39,920
+and putting it into a provincial bylaw if needed.
+
+143
+00:06:39,920 --> 00:06:46,052
+Do I've also included some of the items that you
+
+144
+00:06:46,052 --> 00:06:48,152
+want to make sure are included in your membership
+
+145
+00:06:48,152 --> 00:06:49,952
+condition section that we just talked about,
+
+146
+00:06:49,952 --> 00:06:51,812
+right? So make sure there's a statement on the
+
+147
+00:06:51,812 --> 00:06:53,852
+class of members, one class, or whatever you
+
+148
+00:06:53,852 --> 00:06:56,552
+decide, multiple classes and members the
+
+149
+00:06:56,552 --> 00:06:58,832
+conditions of membership. So this could be persons
+
+150
+00:06:58,832 --> 00:07:00,660
+interested in furthering the purposes of the
+
+151
+00:07:00,660 --> 00:07:02,820
+corporation, that's a very basic statement which
+
+152
+00:07:02,820 --> 00:07:05,340
+will work for the micro board. You could get even
+
+153
+00:07:05,340 --> 00:07:07,740
+more detailed and actually name the people who
+
+154
+00:07:07,740 --> 00:07:09,900
+will always be members of the micro board,
+
+155
+00:07:10,320 --> 00:07:12,720
+although that may change in the future. You could
+
+156
+00:07:12,720 --> 00:07:15,060
+even include the person supported like name them
+
+157
+00:07:15,060 --> 00:07:17,040
+in this section of the by law to say that they'll
+
+158
+00:07:17,040 --> 00:07:20,660
+always be a member. That's also allowed if you
+
+159
+00:07:20,660 --> 00:07:24,980
+want your directors on the board to be the only
+
+160
+00:07:24,980 --> 00:07:27,980
+members of the corporation that could be also
+
+161
+00:07:27,980 --> 00:07:30,080
+stated in this section, rather than keeping it
+
+162
+00:07:30,080 --> 00:07:32,300
+very broadly open to persons interested in
+
+163
+00:07:32,300 --> 00:07:34,160
+furthering the purposes of the corporation,
+
+164
+00:07:35,240 --> 00:07:39,560
+include the manner in which membership is issued
+
+165
+00:07:39,560 --> 00:07:42,220
+so accepted by the board by resolution, or you
+
+166
+00:07:42,220 --> 00:07:45,580
+could have that other manner or language, and also
+
+167
+00:07:45,580 --> 00:07:47,920
+include the rights of members. So members, if
+
+168
+00:07:47,920 --> 00:07:49,840
+they're all voting members, they have the recite
+
+169
+00:07:49,900 --> 00:07:52,480
+right to receive notice of meetings, attend
+
+170
+00:07:52,480 --> 00:07:55,000
+meetings and vote at meetings. If, for whatever
+
+171
+00:07:55,000 --> 00:07:57,520
+reason, you decide to have a non voting membership
+
+172
+00:07:57,520 --> 00:08:01,500
+class, then they may receive notice attend
+
+173
+00:08:01,500 --> 00:08:03,300
+meetings, but they may not have the right to vote
+
+174
+00:08:03,300 --> 00:08:13,740
+it. Any questions. Okay, okay. Aside well related
+
+175
+00:08:13,740 --> 00:08:15,600
+to membership, we wanted to get into the
+
+176
+00:08:15,600 --> 00:08:17,940
+termination or discipline of membership, So recall
+
+177
+00:08:17,940 --> 00:08:22,040
+that when we looked at sections required under
+
+178
+00:08:22,340 --> 00:08:25,460
+members. We wanted conditions of membership. We
+
+179
+00:08:25,460 --> 00:08:27,380
+wanted termination of membership, and also
+
+180
+00:08:27,380 --> 00:08:31,520
+discipline of members. Under termination of
+
+181
+00:08:31,520 --> 00:08:34,160
+membership, if the board is allowed to terminate
+
+182
+00:08:34,160 --> 00:08:36,680
+membership or the members themselves are allowed
+
+183
+00:08:36,680 --> 00:08:39,800
+to terminate membership, you need to include the
+
+184
+00:08:39,800 --> 00:08:43,600
+procedure for that termination under a discipline
+
+185
+00:08:43,600 --> 00:08:46,000
+of membership section. So a discipline of
+
+186
+00:08:46,000 --> 00:08:49,060
+membership section would include language about
+
+187
+00:08:49,060 --> 00:08:51,220
+termination of membership or even disciplinary
+
+188
+00:08:51,220 --> 00:08:54,760
+action like a suspension of membership. There's
+
+189
+00:08:54,760 --> 00:08:57,700
+language about that procedure, both in the
+
+190
+00:08:57,700 --> 00:09:00,160
+provincial legislation Anca and in the federal
+
+191
+00:09:00,160 --> 00:09:04,320
+legislation cnca and and the procedure actually
+
+192
+00:09:04,320 --> 00:09:07,440
+differs in each piece of legislation. They each
+
+193
+00:09:07,440 --> 00:09:11,700
+provide for notice to the member, 15 days under
+
+194
+00:09:11,760 --> 00:09:15,600
+ancus, 20 days under cnca, the member has an
+
+195
+00:09:15,600 --> 00:09:17,640
+opportunity to respond under each piece of
+
+196
+00:09:17,640 --> 00:09:20,480
+legislation, verbally or in writing, and then you
+
+197
+00:09:20,480 --> 00:09:22,880
+provide a timeline for a decision to be made by
+
+198
+00:09:22,880 --> 00:09:24,980
+the board of the members. So again, this is
+
+199
+00:09:24,980 --> 00:09:28,100
+language that you'll find in the cnta bylaw
+
+200
+00:09:28,100 --> 00:09:30,020
+builder, or language that you'll find in the
+
+201
+00:09:30,020 --> 00:09:33,140
+August standard bylaw. Make sure to include it if
+
+202
+00:09:33,140 --> 00:09:36,620
+you allow for your board and members to terminate
+
+203
+00:09:36,620 --> 00:09:39,320
+membership or take disciplinary action against a
+
+204
+00:09:39,320 --> 00:09:41,860
+member. And again, remember here we don't mean
+
+205
+00:09:41,860 --> 00:09:43,720
+board members, we mean actual members of the
+
+206
+00:09:43,720 --> 00:09:44,500
+corporation. So.
+

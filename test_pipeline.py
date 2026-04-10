@@ -1,8 +1,8 @@
 import os
 from src.utils.audio import extract_audio
 from src.services.azure_srt import get_word_level_data
-from src.services.otter_srt import parse_otter_srt
-from src.utils.alignment import align_transcripts
+from src.services.otter_parser import parse_otter_srt
+from src.utils.alignment import align_to_otter_blocks
 
 # 1. Inputs
 video_file = "data/input/sample.mp4"

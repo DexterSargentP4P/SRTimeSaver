@@ -7,13 +7,12 @@ from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QHBoxLayout,
 from PyQt6.QtCore import Qt
 from dotenv import load_dotenv
 
-# Import the services we built earlier
 from utils.audio import extract_audio
 from services.azure_srt import get_word_level_data
-from services.otter_srt import parse_otter_srt
-from utils.alignment import align_transcripts
+from services.otter_parser import parse_otter_srt
+from utils.alignment import align_to_otter_blocks
 
-# --- 1. MAC VLC COMPATIBILITY FIX ---
+# Mac VLC Path Fix
 if sys.platform == 'darwin':
     vlc_path = '/Applications/VLC.app/Contents/MacOS/lib/libvlc.dylib'
     if os.path.exists(vlc_path):
@@ -21,176 +20,161 @@ if sys.platform == 'darwin':
 
 load_dotenv()
 
-# --- 2. HELPERS ---
 def ms_to_srt_time(ms):
     seconds, milliseconds = divmod(int(ms), 1000)
     minutes, seconds = divmod(seconds, 60)
     hours, minutes = divmod(minutes, 60)
     return f"{hours:02}:{minutes:02}:{seconds:02},{milliseconds:03}"
 
-# --- 3. UI COMPONENTS ---
-
 class TranscriptBlock(QFrame):
-    def __init__(self, start_ms, end_ms, text, has_issue, main_window):
+    def __init__(self, data, main_window):
         super().__init__()
-        self.start_ms = start_ms
-        self.end_ms = end_ms
-        self.main_window = main_window # Reference to the whole window
-        self.has_issue = has_issue
+        self.data = data
+        self.main_window = main_window
+        self.is_resolved = False
         
         self.setFrameShape(QFrame.Shape.StyledPanel)
-        layout = QVBoxLayout(self)
+        self.layout = QVBoxLayout(self)
         
-        time_str = f"{ms_to_srt_time(start_ms)} --> {ms_to_srt_time(end_ms)}"
+        # Header Row
+        header = QHBoxLayout()
+        time_str = f"{ms_to_srt_time(data['start_ms'])} --> {ms_to_srt_time(data['end_ms'])}"
         self.time_label = QLabel(f"<b>{time_str}</b>")
         self.time_label.setCursor(Qt.CursorShape.PointingHandCursor)
         self.time_label.mousePressEvent = lambda e: self.seek_here()
-        layout.addWidget(self.time_label)
         
-        self.editor = QLineEdit(text)
+        self.btn_resolve = QPushButton("Resolve")
+        self.btn_resolve.setFixedWidth(100)
+        self.btn_resolve.clicked.connect(self.toggle_resolve)
+        
+        header.addWidget(self.time_label)
+        header.addStretch()
+        header.addWidget(self.btn_resolve)
+        self.layout.addLayout(header)
+        
+        # Text Editor
+        self.editor = QLineEdit(data['text'])
         self.editor.setStyleSheet("padding: 8px; font-size: 15px;")
-        
-        if self.has_issue:
-            self.setStyleSheet("background-color: #fff5f5; border-left: 5px solid #ff4d4d;")
-            self.editor.setStyleSheet("background-color: #ffe6e6; font-weight: bold;")
-        else:
-            self.setStyleSheet("background-color: #ffffff; border-left: 5px solid #28a745;")
+        self.layout.addWidget(self.editor)
 
-        layout.addWidget(self.editor)
+        if not data['has_issue']:
+            self.btn_resolve.hide()
+            
+        self.refresh_style()
+
+    def refresh_style(self):
+        if self.is_resolved:
+            self.setStyleSheet("background-color: #e8f5e9; border-left: 8px solid #4caf50; margin-bottom: 5px;")
+            self.btn_resolve.setText("Resolved ✓")
+        elif self.data['has_issue']:
+            self.setStyleSheet("background-color: #fff5f5; border-left: 8px solid #ff4d4d; margin-bottom: 5px;")
+            self.btn_resolve.setText("Resolve")
+        else:
+            self.setStyleSheet("background-color: #ffffff; border-left: 8px solid #ddd; margin-bottom: 5px;")
+
+    def toggle_resolve(self):
+        self.is_resolved = not self.is_resolved
+        self.refresh_style()
+        self.main_window.update_status()
 
     def seek_here(self):
-        # Access the VLC player attribute from the MainWindow
         if self.main_window.vlc_player:
-            self.main_window.vlc_player.set_time(int(self.start_ms))
+            self.main_window.vlc_player.set_time(int(self.data['start_ms']))
             self.main_window.vlc_player.play()
 
 class MainWindow(QMainWindow):
     def __init__(self, video_path, srt_path):
         super().__init__()
-        self.setWindowTitle("SRTimeSaver - Human-in-the-Loop Editor")
+        self.setWindowTitle("SRTimeSaver Editor")
         self.resize(1400, 900)
         
-        self.video_path = video_path
-        self.blocks = []
-        self.issue_indices = []
-        self.current_issue_pointer = -1
-        
-        # 1. Initialize VLC Engine First
+        # Init VLC
         self.vlc_instance = vlc.Instance()
         self.vlc_player = self.vlc_instance.media_player_new()
 
-        # 2. Run Backend Pipeline
-        self.run_backend_pipeline(video_path, srt_path)
-
-        # 3. Setup UI
-        self.init_ui()
-        
-        # 4. Finalize Video Load
-        self.load_video_into_frame(video_path)
-        self.update_issue_status()
-
-    def run_backend_pipeline(self, video_path, srt_path):
-        print("Starting Backend Pipeline...")
+        # Run Pipeline
         audio_path = extract_audio(video_path)
         azure_data = get_word_level_data(audio_path, os.getenv("AZURE_SPEECH_KEY"), os.getenv("AZURE_SPEECH_REGION"))
-        otter_words = parse_otter_srt(srt_path)
-        self.aligned_data = align_transcripts(otter_words, azure_data)
+        otter_raw = parse_otter_srt(srt_path)
+        self.aligned_blocks = align_to_otter_blocks(otter_raw, azure_data)
+
+        self.init_ui()
+        
+        # Load Video
+        self.vlc_player.set_nsobject(int(self.video_frame.winId()))
+        self.vlc_player.set_media(self.vlc_instance.media_new(video_path))
+        self.update_status()
 
     def init_ui(self):
         central = QWidget()
         self.setCentralWidget(central)
-        main_layout = QVBoxLayout(central)
+        layout = QVBoxLayout(central)
 
-        # Toolbar
+        # Header Toolbar
         toolbar = QHBoxLayout()
-        self.issue_label = QLabel("Issues Found: 0")
-        self.btn_prev = QPushButton("← Previous")
-        self.btn_next = QPushButton("Next →")
-        self.btn_save = QPushButton("💾 Export SRT")
-        toolbar.addWidget(self.issue_label)
-        toolbar.addWidget(self.btn_prev)
+        self.status_label = QLabel("Unresolved: 0")
+        self.status_label.setStyleSheet("font-weight: bold; font-size: 16px;")
+        self.btn_next = QPushButton("Next Issue →")
+        self.btn_save = QPushButton("💾 Export Final SRT")
+        self.btn_save.setStyleSheet("background-color: #28a745; color: white; font-weight: bold; padding: 10px;")
+        
+        toolbar.addWidget(self.status_label)
         toolbar.addWidget(self.btn_next)
         toolbar.addStretch()
         toolbar.addWidget(self.btn_save)
-        main_layout.addLayout(toolbar)
+        layout.addLayout(toolbar)
 
-        # Content
+        # Content Area
         content = QHBoxLayout()
         self.video_frame = QFrame()
         self.video_frame.setStyleSheet("background-color: black;")
-        self.video_frame.setMinimumWidth(800)
         content.addWidget(self.video_frame, stretch=2)
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        transcript_container = QWidget()
-        self.transcript_layout = QVBoxLayout(transcript_container)
-        self.transcript_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        container = QWidget()
+        self.transcript_layout = QVBoxLayout(container)
         
-        # Group data into rows
-        for i in range(0, len(self.aligned_data), 6):
-            chunk = self.aligned_data[i:i+6]
-            text = " ".join([w['word'] for w in chunk])
-            has_issue = any(w['confidence'] < 0.7 for w in chunk)
-            
-            # Pass 'self' (MainWindow) so the block can find self.vlc_player later
-            block = TranscriptBlock(chunk[0]['start_ms'], chunk[-1]['start_ms'], text, has_issue, self)
+        self.blocks = []
+        for d in self.aligned_blocks:
+            block = TranscriptBlock(d, self)
             self.transcript_layout.addWidget(block)
             self.blocks.append(block)
-            if has_issue:
-                self.issue_indices.append(len(self.blocks) - 1)
 
-        scroll.setWidget(transcript_container)
+        scroll.setWidget(container)
         content.addWidget(scroll, stretch=1)
-        main_layout.addLayout(content)
+        layout.addLayout(content)
 
-        # Signals
-        self.btn_next.clicked.connect(self.go_next_issue)
-        self.btn_prev.clicked.connect(self.go_prev_issue)
+        # Signal Connections
+        self.btn_next.clicked.connect(self.go_to_next_unresolved)
         self.btn_save.clicked.connect(self.export_srt)
 
-    def load_video_into_frame(self, path):
-        # Attach VLC to the UI frame we created in init_ui
-        self.vlc_player.set_nsobject(int(self.video_frame.winId()))
-        media = self.vlc_instance.media_new(path)
-        self.vlc_player.set_media(media)
+    def update_status(self):
+        count = len([b for b in self.blocks if b.data['has_issue'] and not b.is_resolved])
+        self.status_label.setText(f"Unresolved Issues: {count}")
 
-    def update_issue_status(self):
-        self.issue_label.setText(f"Low Confidence Issues: {len(self.issue_indices)}")
-
-    def go_next_issue(self):
-        if self.issue_indices:
-            self.current_issue_pointer = (self.current_issue_pointer + 1) % len(self.issue_indices)
-            self.jump_to_issue()
-
-    def go_prev_issue(self):
-        if self.issue_indices:
-            self.current_issue_pointer = (self.current_issue_pointer - 1) % len(self.issue_indices)
-            self.jump_to_issue()
-
-    def jump_to_issue(self):
-        idx = self.issue_indices[self.current_issue_pointer]
-        block = self.blocks[idx]
-        block.seek_here()
-        block.editor.setFocus()
-        block.editor.selectAll()
+    def go_to_next_unresolved(self):
+        for block in self.blocks:
+            if block.data['has_issue'] and not block.is_resolved:
+                block.seek_here()
+                block.editor.setFocus()
+                block.editor.selectAll()
+                # Scroll the area to the block
+                # (Simple focus usually handles this, but you can add explicit scrolling here)
+                break
 
     def export_srt(self):
-        path, _ = QFileDialog.getSaveFileName(self, "Save Corrected SRT", "", "SRT Files (*.srt)")
+        path, _ = QFileDialog.getSaveFileName(self, "Save SRT", "", "SRT Files (*.srt)")
         if path:
             with open(path, "w", encoding="utf-8") as f:
-                for i, block in enumerate(self.blocks):
+                for i, b in enumerate(self.blocks):
                     f.write(f"{i+1}\n")
-                    f.write(f"{ms_to_srt_time(block.start_ms)} --> {ms_to_srt_time(block.end_ms)}\n")
-                    f.write(f"{block.editor.text()}\n\n")
+                    f.write(f"{ms_to_srt_time(b.data['start_ms'])} --> {ms_to_srt_time(b.data['end_ms'])}\n")
+                    f.write(f"{b.editor.text()}\n\n")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    
-    # Check these paths one last time!
-    video_file = "data/input/sample.mp4"
-    srt_file = "data/input/sample.srt"
-    
-    window = MainWindow(video_file, srt_file)
+    # Ensure sample.srt matches your file name in data/input/
+    window = MainWindow("data/input/sample.mp4", "data/input/sample.srt")
     window.show()
     sys.exit(app.exec())
